@@ -1,0 +1,12 @@
+# Fichiers générés par Maven (recréés à chaque mvn test)
+target/
+
+# Réglages des éditeurs
+.idea/
+.vscode/
+.zed/
+*.iml
+
+# Fichiers système
+.DS_Store
+Thumbs.db
