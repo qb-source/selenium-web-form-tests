@@ -251,4 +251,98 @@ class WebFormTest {
         WebElement message = attente.until(ExpectedConditions.visibilityOfElementLocated(By.id("message")));
         assertEquals("Received!", message.getText());
     }
+
+    // ===== Page Object Model =====
+
+    @Test
+    @DisplayName("Accepte : on peut écrire dans le champ texte (via WebFormPage)")
+    void accepteEcritureChampTexteAvecPage() {
+        WebFormPage page = new WebFormPage(driver);   // on embauche le concierge
+
+        page.ouvrir();
+        page.ecrireTexte("Bonjour");
+
+        assertEquals("Bonjour", page.lireTexte());     // le test reste l'arbitre
+    }
+
+    @Test
+    @DisplayName("Accepte : on peut écrire dans le mot de passe (via WebFormPage)")
+    void accepteEcritureMotDePasseAvecPage() {
+        WebFormPage page = new WebFormPage(driver);   // on embauche le concierge
+
+        page.ouvrir();
+        page.ecrireMotDePasse("Secret123");
+
+        assertEquals("Secret123", page.lireMotDePasse());     // le test reste l'arbitre
+    }
+
+    @Test
+    @DisplayName("Accepte : on peut cocher la deuxième case (via WebFormPage)")
+    void accepteCocherCase2AvecPage() {
+        WebFormPage page = new WebFormPage(driver);
+
+        page.ouvrir();
+        page.cliquerCase2();
+
+        assertTrue(page.estCase2Cochee());
+    }
+
+    @Test
+    @DisplayName("Accepte : choisir le radio 2 décoche le radio 1 (via WebFormPage)")
+    void accepteChoisirRadio2AvecPage() {
+        WebFormPage page = new WebFormPage(driver);
+
+        page.ouvrir();
+        page.cliquerRadio2();
+
+        assertFalse(page.estRadio1Choisi());   // le radio 1 ne doit PAS être choisi
+        assertTrue(page.estRadio2Choisi());    // le radio 2 doit être choisi
+    }
+
+    @Test
+    @DisplayName("Accepte : on peut choisir Three dans le menu (via WebFormPage)")
+    void accepteChoisirThreeAvecPage() {
+        WebFormPage page = new WebFormPage(driver);
+
+        page.ouvrir();
+        page.choisirDansMenu("Three");
+
+        assertEquals("Three", page.lireOptionChoisie());
+    }
+
+    @Test
+    @DisplayName("Accepte : à l'ouverture, le menu affiche l'option par défaut (via WebFormPage)")
+    void accepteMenuEtatInitialAvecPage() {
+        WebFormPage page = new WebFormPage(driver);
+
+        page.ouvrir();
+
+        assertEquals("Open this select menu", page.lireOptionChoisie());
+    }
+
+    @Test
+    @DisplayName("Accepte : après envoi, le message de confirmation s'affiche (via WebFormPage)")
+    void accepteMessageConfirmationAvecPage() {
+        WebFormPage page = new WebFormPage(driver);
+
+        page.ouvrir();
+        page.envoyer();
+
+        assertEquals("Received!", page.lireMessageConfirmation());
+    }
+
+    @Test
+    @DisplayName("Accepte : un utilisateur remplit le formulaire, l'envoie et voit la confirmation (via WebFormPage)")
+    void accepteParcoursCompletAvecPage() {
+        WebFormPage page = new WebFormPage(driver);
+
+        page.ouvrir();
+        page.ecrireTexte("Jean");
+        page.ecrireMotDePasse("Secret123");
+        page.choisirDansMenu("Two");
+        page.cliquerCase2();
+        page.envoyer();
+
+        assertEquals("Received!", page.lireMessageConfirmation());
+    }
 }
